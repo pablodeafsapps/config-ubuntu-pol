@@ -16,7 +16,7 @@ export ZSH=$HOME/.oh-my-zsh
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 #ZSH_THEME="robbyrussell"
-ZSH_THEME="powerlevel9k/powerlevel9k"
+ZSH_THEME="powerlevel10k/powerlevel10k"
 
 POWERLEVEL9K_DISABLE_RPROMPT=false
 POWERLEVEL9K_PROMPT_ON_NEWLINE=true
@@ -81,7 +81,15 @@ POWERLEVEL9K_MULTILINE_FIRST_PROMPT_PREFIX=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+# this first plugin requires installation:
+# > git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+   zsh-autosuggestions
+   git
+   sudo
+   history
+   jsontools
+)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -116,20 +124,51 @@ source $ZSH/oh-my-zsh.sh
 alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
- 
-alias vi='vim'
+
+alias xbrew="arch -x86_64 /usr/local/bin/brew"
+alias python='/usr/bin/python3'
+alias lpython='/usr/local/bin/python3.14'
+alias vi='nvim'
 alias gitroot='cd ~/gitroot/ '
 alias lg="git log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all"
- 
+alias sedi='cat $(fzf)'
+alias seop='vi $(fzf)'
+
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 
-# add environment variables
-export ANDROID_HOME=/home/pablo/Android/Sdk
-export PATH=$PATH:/home/pablo/Android/Sdk/tools
-export PATH=$PATH:/home/pablo/Android/Sdk/platform-tools
-export PATH=$PATH:/usr/local/bin
-export PATH=$PATH:/snap/bin
-export JAVA_HOME=/usr/lib/jvm/jdk-11.0.2
-export PATH=${PATH}:${JAVA_HOME}/bin 
+## add environment variables
+# fzf
+export FZF_DEFAULT_OPTS="--exact --style full --height 60% --layout reverse --preview 'fzf-preview.sh {}' --bind 'focus:transform-header:file --brief {}'"
+# brew
+export PATH="/opt/homebrew/bin:$PATH"
+# ruby
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+# java
+export JAVA_HOME="/Users/pablo/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+# android
+export ANDROID_HOME="/Users/pablo/Library/Android/sdk"
+export PATH="$ANDROID_HOME/build-tools:$ANDROID_HOME/platform-tools:$PATH"
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Syntax highlighting
+# brew install zsh-syntax-highlighting
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/pablo/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+# Added by Antigravity
+export PATH="/Users/pablo/.antigravity/antigravity/bin:$PATH"
+export PATH=$PATH:$HOME/.maestro/bin
